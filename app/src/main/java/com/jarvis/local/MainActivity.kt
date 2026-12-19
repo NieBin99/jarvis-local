@@ -85,12 +85,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun isA11yEnabled(): Boolean {
         val am = getSystemService(ACCESSIBILITY_SERVICE) as android.view.accessibility.AccessibilityManager
-        return am.getEnabledAccessibilityServiceList(AccessibilityServiceInfoDefault).any {
-            it.resolveInfo.serviceInfo.packageName == packageName
-        }
-    }
-
-    private companion object {
-        val AccessibilityServiceInfoDefault = android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL_MASK
+        val list = am.getEnabledAccessibilityServiceList(
+            android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL_MASK
+        )
+        return list.any { it.resolveInfo.serviceInfo.packageName == packageName }
     }
 }
